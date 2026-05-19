@@ -7,7 +7,6 @@ import com.udemycourse.springboot.capstone22.Service.ServiceProviderService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -25,20 +24,14 @@ public class ServiceProviderController {
 
     // Add new provider
     @PostMapping("/add")
-    public ResponseEntity<?> addProvider(@RequestBody @Valid ServiceProvider provider, Errors errors) {
-        if (errors.hasErrors()) {
-            return ResponseEntity.status(400).body(errors.getFieldError().getDefaultMessage());
-        }
+    public ResponseEntity<?> addProvider(@RequestBody @Valid ServiceProvider provider) {
         serviceProviderService.addProvider(provider);
         return ResponseEntity.status(200).body(new ApiResponse("Provider added successfully"));
     }
 
     // Update provider
     @PutMapping("/update/{id}")
-    public ResponseEntity<?> updateProvider(@PathVariable Integer id, @RequestBody @Valid ServiceProvider provider, Errors errors) {
-        if (errors.hasErrors()) {
-            return ResponseEntity.status(400).body(errors.getFieldError().getDefaultMessage());
-        }
+    public ResponseEntity<?> updateProvider(@PathVariable Integer id, @RequestBody @Valid ServiceProvider provider) {
         serviceProviderService.updateProvider(id, provider);
         return ResponseEntity.status(200).body(new ApiResponse("Provider updated successfully"));
     }
@@ -84,20 +77,19 @@ public class ServiceProviderController {
 
 
 
-    // Extra: جيب أرباح المزود
+    // Extra:
     // Get provider earnings
     @GetMapping("/earnings/{id}")
     public ResponseEntity<?> getProviderEarnings(@PathVariable Integer id) {
         return ResponseEntity.status(200).body(serviceProviderService.getProviderEarnings(id));
     }
 
-    // Extra: جيب تقييمات المزود
+    // Extra:
     // Get provider reviews
     @GetMapping("/reviews/{id}")
     public ResponseEntity<?> getProviderReviews(@PathVariable Integer id) {
         return ResponseEntity.status(200).body(serviceProviderService.getProviderReviews(id));
     }
-
 
 
 

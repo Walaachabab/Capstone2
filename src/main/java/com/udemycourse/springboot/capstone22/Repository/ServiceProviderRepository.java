@@ -15,7 +15,7 @@ public interface ServiceProviderRepository extends JpaRepository<ServiceProvider
     @Query("select s from ServiceProvider s where s.serviceType=?1 and s.available=true order by s.rating desc")
     List<ServiceProvider> getAvailableProvidersByServiceType(String serviceType);
 
-    @Query("select r from PetServiceRequest r where r.providerId=?1 and r.status='ACCEPTED'")
-    Boolean existsByProviderIdAndStatusAccepted(Integer providerId);
+  //  @Query("select r from PetServiceRequest r where r.providerId=?1 and r.status='ACCEPTED'")
+  //  Boolean existsByProviderIdAndStatusAccepted(Integer providerId);
 
 }

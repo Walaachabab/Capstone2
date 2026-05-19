@@ -7,7 +7,6 @@ import com.udemycourse.springboot.capstone22.Service.PetService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -25,10 +24,7 @@ public class PetController {
 
     // Add new pet
     @PostMapping("/add")
-    public ResponseEntity<?> addPet(@RequestBody @Valid Pet pet, Errors errors) {
-        if (errors.hasErrors()) {
-            return ResponseEntity.status(400).body(errors.getFieldError().getDefaultMessage());
-        }
+    public ResponseEntity<?> addPet(@RequestBody @Valid Pet pet) {
         petService.addPet(pet);
         return ResponseEntity.status(200).body(new ApiResponse("Pet added successfully"));
     }
@@ -36,15 +32,12 @@ public class PetController {
     // UPDATE -
     // Update pet
     @PutMapping("/update/{id}")
-    public ResponseEntity<?> updatePet(@PathVariable Integer id, @RequestBody @Valid Pet pet, Errors errors) {
-        if (errors.hasErrors()) {
-            return ResponseEntity.status(400).body(errors.getFieldError().getDefaultMessage());
-        }
+    public ResponseEntity<?> updatePet(@PathVariable Integer id, @RequestBody @Valid Pet pet) {
         petService.updatePet(id, pet);
         return ResponseEntity.status(200).body(new ApiResponse("Pet updated successfully"));
     }
 
-    // DELETE - احذف حيوان
+    // DELETE -
     // Delete pet
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<?> deletePet(@PathVariable Integer id) {
@@ -52,7 +45,7 @@ public class PetController {
         return ResponseEntity.status(200).body(new ApiResponse("Pet deleted successfully"));
     }
 
-    // Extra: جيب كل حيوانات مالك معين
+    // Extra:
     // Get all pets by owner
     @GetMapping("/owner/{ownerId}")
     public ResponseEntity<?> getPetsByOwnerId(@PathVariable Integer ownerId) {

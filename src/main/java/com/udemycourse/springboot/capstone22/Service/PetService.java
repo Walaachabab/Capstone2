@@ -16,10 +16,10 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class PetService {
-    private final PetRepository petRepository;
-    private final PetOwnerRepository petOwnerRepository;
+      private final PetRepository petRepository;
+     private final PetOwnerRepository petOwnerRepository;
     private final WhatsAppService whatsAppService;
-    private final EmailService emailService;
+     private final EmailService emailService;
 
 
     // GET
@@ -42,11 +42,11 @@ public class PetService {
         if (oldPet == null) {
             throw new ApiException("Pet not found");
         }
-        oldPet.setName(pet.getName());
+         oldPet.setName(pet.getName());
         oldPet.setType(pet.getType());
-        oldPet.setAge(pet.getAge());
+          oldPet.setAge(pet.getAge());
         oldPet.setHealthStatus(pet.getHealthStatus());
-        petRepository.save(oldPet);
+         petRepository.save(oldPet);
     }
 
     // DELETE
@@ -77,7 +77,7 @@ public class PetService {
 // Make pet available for adoption
     public void makeAvailableForAdoption(Integer petId, Integer ownerId) {
         // Check if pet exists
-        Pet pet = petRepository.findPetById(petId);
+         Pet pet = petRepository.findPetById(petId);
         if (pet == null) {
             throw new ApiException("Pet not found");
         }
@@ -90,7 +90,7 @@ public class PetService {
             throw new ApiException("Pet is already available for adoption");
         }
         // Make pet available for adoption
-        pet.setIsAvailableForAdoption(true);
+         pet.setIsAvailableForAdoption(true);
         petRepository.save(pet);
     }
 
@@ -103,7 +103,7 @@ public class PetService {
             throw new ApiException("Pet not found");
         }
         // Check if pet is available for adoption
-        if (!pet.getIsAvailableForAdoption()) {
+         if (!pet.getIsAvailableForAdoption()) {
             throw new ApiException("Pet is not available for adoption");
         }
         // Check if new owner exists
@@ -120,7 +120,7 @@ public class PetService {
         PetOwner oldOwner = petOwnerRepository.findPetOwnerById(pet.getOwnerId()); // Because of the message
 
         // Transfer ownership
-        pet.setOwnerId(newOwnerId);
+         pet.setOwnerId(newOwnerId);
         // تغير isAvailableForAdoption = false
         // Make pet unavailable for adoption
         pet.setIsAvailableForAdoption(false);
@@ -128,7 +128,7 @@ public class PetService {
 
 
 // Send WhatsApp to old owner
-        whatsAppService.sendMessage(
+         whatsAppService.sendMessage(
                 oldOwner.getPhone(),
                 "🐾 مرحباً " + oldOwner.getName() + "!\n" +
                         newOwner.getName() + " تبنى " + pet.getName() + " بنجاح!\n" +
@@ -189,7 +189,7 @@ public class PetService {
             throw new ApiException("Pet is not available for adoption");
         }
         // Cancel adoption offer
-        pet.setIsAvailableForAdoption(false);
+         pet.setIsAvailableForAdoption(false);
         petRepository.save(pet);
     }
 

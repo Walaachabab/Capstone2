@@ -21,10 +21,10 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class ServiceProviderService {
     private final ServiceProviderRepository serviceProviderRepository;
-    private final PetServiceRequestRepository petServiceRequestRepository;
-    private final PetRepository petRepository;
+      private final PetServiceRequestRepository petServiceRequestRepository;
+     private final PetRepository petRepository;
     private final PetOwnerRepository petOwnerRepository;
-    private final WhatsAppService whatsAppService;
+     private final WhatsAppService whatsAppService;
 
     // GET
     public List<ServiceProvider> getAllProviders() {
@@ -43,9 +43,9 @@ public class ServiceProviderService {
         if (oldProvider == null) {
             throw new ApiException("Provider not found");
         }
-        oldProvider.setName(provider.getName());
+         oldProvider.setName(provider.getName());
         oldProvider.setServiceType(provider.getServiceType());
-        oldProvider.setAvailable(provider.getAvailable());
+         oldProvider.setAvailable(provider.getAvailable());
         serviceProviderRepository.save(oldProvider);
     }
 
@@ -73,7 +73,7 @@ public class ServiceProviderService {
     // Extra: 14 / Withdraw provider balance
     public void withdraw(Integer id, Double amount) {
         //  Check if provider exists
-        ServiceProvider provider = serviceProviderRepository.findServiceProviderById(id);
+           ServiceProvider provider = serviceProviderRepository.findServiceProviderById(id);
         if (provider == null) {
             throw new ApiException("Provider not found");
         }
@@ -82,24 +82,24 @@ public class ServiceProviderService {
             throw new ApiException("Amount must be greater than 0");
         }
         //  Check if balance is enough
-        if (provider.getBalance() < amount) {
+           if (provider.getBalance() < amount) {
             throw new ApiException("Insufficient balance");
         }
         provider.setBalance(provider.getBalance() - amount);
-        serviceProviderRepository.save(provider);
+           serviceProviderRepository.save(provider);
     }
 
     // Extra:15 ... Toggle provider availability
     public void toggleAvailability(Integer id) {
         //  Check if provider exists
-        ServiceProvider provider = serviceProviderRepository.findServiceProviderById(id);
+           ServiceProvider provider = serviceProviderRepository.findServiceProviderById(id);
         if (provider == null) {
             throw new ApiException("Provider not found");
         }
         //  Check if provider has no active request
-        PetServiceRequest activeRequest = petServiceRequestRepository.findAcceptedRequestByProviderId(id);
+          PetServiceRequest activeRequest = petServiceRequestRepository.findAcceptedRequestByProviderId(id);
         if (activeRequest != null) {
-            throw new ApiException("Cannot toggle, provider has an active request");
+            throw new ApiException("Cannot toggle,provider has an active request");
         }
         //  Toggle availability
         provider.setAvailable(!provider.getAvailable());
@@ -109,8 +109,8 @@ public class ServiceProviderService {
     // Extra:16 ... Rate provider : The owner evaluates the service provider after the service is completed.
         public void rateProvider(Integer requestId, Integer ownerId, Double rating) {
             // Check if request exists
-            PetServiceRequest request = petServiceRequestRepository.findPetServiceRequestById(requestId);
-            if (request == null) {
+              PetServiceRequest request = petServiceRequestRepository.findPetServiceRequestById(requestId);
+              if (request == null) {
                 throw new ApiException("Request not found");
             }
             // Check if request is completed
@@ -118,7 +118,7 @@ public class ServiceProviderService {
                 throw new ApiException("Cannot rate, request is not completed");
             }
             // Check if owner owns the request
-            Pet pet = petRepository.findPetById(request.getPetId());
+              Pet pet = petRepository.findPetById(request.getPetId());
             if (!pet.getOwnerId().equals(ownerId)) {
                 throw new ApiException("You are not the owner of this request");
             }
@@ -127,15 +127,24 @@ public class ServiceProviderService {
                 throw new ApiException("Rating must be between 0 and 5");
             }
             // Calculate new average rating
-            ServiceProvider provider = serviceProviderRepository.findServiceProviderById(request.getProviderId());
+              ServiceProvider provider = serviceProviderRepository.findServiceProviderById(request.getProviderId());
             double newRating = (provider.getRating() * provider.getTotalRatings() + rating) / (provider.getTotalRatings() + 1);
-            provider.setRating(newRating);
+             provider.setRating(newRating);
             provider.setTotalRatings(provider.getTotalRatings() + 1);
 
             // Save rating in request
             request.setRating(rating);
-            petServiceRequestRepository.save(request);
+              petServiceRequestRepository.save(request);
             serviceProviderRepository.save(provider);
+
+            // Send WhatsApp to provider
+            whatsAppService.sendMessage(
+                    provider.getPhone(),
+                    "🐾 مرحباً " + provider.getName() + "!\n" +
+                            "تم تقييمك من قبل أحد العملاء!\n" +
+                            "التقييم: " + rating + " ⭐\n" +
+                            "متوسط تقييمك الحالي: " + String.format("%.2f", newRating) + " ⭐"
+            );
         }
 
 
@@ -147,7 +156,7 @@ public class ServiceProviderService {
             throw new ApiException("Provider not found");
         }
         //   If no earnings return 0
-        Double earnings = petServiceRequestRepository.getTotalEarningsByProviderId(id);
+         Double earnings = petServiceRequestRepository.getTotalEarningsByProviderId(id);
         return earnings != null ? earnings : 0.0;
     }
 
@@ -156,19 +165,19 @@ public class ServiceProviderService {
     public List<PetServiceRequest> getProviderReviews(Integer id) {
         //   Check if provider exists
         ServiceProvider provider = serviceProviderRepository.findServiceProviderById(id);
-        if (provider == null) {
+         if (provider == null) {
             throw new ApiException("Provider not found");
         }
-        List<PetServiceRequest> reviews = petServiceRequestRepository.getReviewsByProviderId(id);
+         List<PetServiceRequest> reviews = petServiceRequestRepository.getReviewsByProviderId(id);
         if (reviews.isEmpty()) {
             throw new ApiException("No reviews found for this provider");
         }
-        return reviews;
+         return reviews;
     }
 
 
 
-    // Extra:
+    // Extra:22
 // Get provider stats
     public Map<String, Object> getProviderStats(Integer id) {
         // Check if provider exists
@@ -180,25 +189,27 @@ public class ServiceProviderService {
         List<PetServiceRequest> allRequests = petServiceRequestRepository.getRequestsByProviderId(id);
 
         // Calculate stats
-        long completed  = allRequests.stream().filter(r -> r.getStatus().equals("COMPLETED")).count();
-        long cancelled  = allRequests.stream().filter(r -> r.getStatus().equals("CANCELLED")).count();
-        long rejected   = allRequests.stream().filter(r -> r.getStatus().equals("REJECTED")).count();
-        long pending    = allRequests.stream().filter(r -> r.getStatus().equals("PENDING")).count();
 
-        Double totalEarnings = petServiceRequestRepository.getTotalEarningsByProviderId(id);
+        long completed  = allRequests.stream().filter(r -> r.getStatus().equals("COMPLETED")).count();
+         long cancelled  = allRequests.stream().filter(r -> r.getStatus().equals("CANCELLED")).count();
+        long rejected   = allRequests.stream().filter(r -> r.getStatus().equals("REJECTED")).count();
+       long pending    = allRequests.stream().filter(r -> r.getStatus().equals("PENDING")).count();
+
+          Double totalEarnings = petServiceRequestRepository.getTotalEarningsByProviderId(id);
         Map<String, Object> stats = new HashMap<>();
         stats.put("providerName",       provider.getName());
+        //stats.put("Rating:  " , provider.getRating());
         stats.put("serviceType",        provider.getServiceType());
-        stats.put("available",          provider.getAvailable());
+      stats.put("available",          provider.getAvailable());
         stats.put("totalRequests",      allRequests.size());
-        stats.put("completedRequests",  completed);
+          stats.put("completedRequests",  completed);
         stats.put("cancelledRequests",  cancelled);
-        stats.put("rejectedRequests",   rejected);
-        stats.put("pendingRequests",    pending);
+         stats.put("rejectedRequests",   rejected);
+         stats.put("pendingRequests",    pending);
         stats.put("totalEarnings",      totalEarnings != null ? totalEarnings : 0.0);
-        stats.put("averageRating",      provider.getRating());
+         stats.put("averageRating",      provider.getRating());
         stats.put("totalRatings",       provider.getTotalRatings());
-        stats.put("currentBalance",     provider.getBalance());
+         stats.put("currentBalance",     provider.getBalance());
         return stats;
     }
 

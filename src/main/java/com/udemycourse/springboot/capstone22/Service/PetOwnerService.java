@@ -12,16 +12,16 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PetOwnerService {
 
-    private final PetOwnerRepository petOwnerRepository;
+     private final PetOwnerRepository petOwnerRepository;
 
     // GET
-    public List<PetOwner> getAllOwners() {
+     public List<PetOwner> getAllOwners() {
         return petOwnerRepository.findAll();
     }
 
 
     // Add new owner
-    public void addOwner(PetOwner petOwner) {
+     public void addOwner(PetOwner petOwner) {
         // Check if email already exists
         if (petOwnerRepository.existsByEmail(petOwner.getEmail())) {
             throw new ApiException("Email already exists");
@@ -42,9 +42,9 @@ public class PetOwnerService {
             throw new ApiException("Owner not found");
         }
         oldOwner.setName(petOwner.getName());
-        oldOwner.setEmail(petOwner.getEmail());
+         oldOwner.setEmail(petOwner.getEmail());
         oldOwner.setPhone(petOwner.getPhone());
-        petOwnerRepository.save(oldOwner);
+         petOwnerRepository.save(oldOwner);
     }
 
     // DELETE
@@ -71,7 +71,7 @@ public class PetOwnerService {
             throw new ApiException("Amount must be greater than 0");
         }
         // Add amount to balance
-        owner.setBalance(owner.getBalance() + amount);
+         owner.setBalance(owner.getBalance() + amount);
         petOwnerRepository.save(owner);
     }
 

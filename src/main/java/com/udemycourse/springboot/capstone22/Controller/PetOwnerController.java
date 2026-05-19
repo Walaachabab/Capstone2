@@ -7,7 +7,6 @@ import com.udemycourse.springboot.capstone22.Service.PetOwnerService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -25,20 +24,15 @@ public class PetOwnerController {
 
     // Add new owner
     @PostMapping("/add")
-    public ResponseEntity<?> addOwner(@RequestBody @Valid PetOwner petOwner, Errors errors) {
-        if (errors.hasErrors()) {
-            return ResponseEntity.status(400).body(errors.getFieldError().getDefaultMessage());
-        }
+    public ResponseEntity<?> addOwner(@RequestBody @Valid PetOwner petOwner) {
         petOwnerService.addOwner(petOwner);
         return ResponseEntity.status(200).body(new ApiResponse("Owner added successfully"));
     }
 
     // Update owner
     @PutMapping("/update/{id}")
-    public ResponseEntity<?> updateOwner(@PathVariable Integer id, @RequestBody @Valid PetOwner petOwner, Errors errors) {
-        if (errors.hasErrors()) {
-            return ResponseEntity.status(400).body(errors.getFieldError().getDefaultMessage());
-        }
+    public ResponseEntity<?> updateOwner(@PathVariable Integer id, @RequestBody @Valid PetOwner petOwner) {
+
         petOwnerService.updateOwner(id, petOwner);
         return ResponseEntity.status(200).body(new ApiResponse("Owner updated successfully"));
     }

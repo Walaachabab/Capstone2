@@ -6,7 +6,6 @@ import com.udemycourse.springboot.capstone22.Service.PetServiceRequestService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -25,10 +24,7 @@ public class PetServiceRequestController {
 
     // UPDATE
     @PutMapping("/update/{id}")
-    public ResponseEntity<?> updateRequest(@PathVariable Integer id, @RequestBody @Valid PetServiceRequest request, Errors errors) {
-        if (errors.hasErrors()) {
-            return ResponseEntity.status(400).body(errors.getFieldError().getDefaultMessage());
-        }
+    public ResponseEntity<?> updateRequest(@PathVariable Integer id, @RequestBody @Valid PetServiceRequest request) {
         petServiceRequestService.updateRequest(id, request);
         return ResponseEntity.status(200).body(new ApiResponse("Request updated successfully"));
     }
@@ -43,10 +39,7 @@ public class PetServiceRequestController {
     // Extra:
     // Book a service
     @PostMapping("/book")
-    public ResponseEntity<?> bookRequest(@RequestBody @Valid PetServiceRequest request, Errors errors) {
-        if (errors.hasErrors()) {
-            return ResponseEntity.status(400).body(errors.getFieldError().getDefaultMessage());
-        }
+    public ResponseEntity<?> bookRequest(@RequestBody @Valid PetServiceRequest request) {
         petServiceRequestService.bookRequest(request);
         return ResponseEntity.status(200).body(new ApiResponse("Request booked successfully"));
     }

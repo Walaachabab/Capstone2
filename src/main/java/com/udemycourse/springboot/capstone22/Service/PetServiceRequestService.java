@@ -50,11 +50,11 @@ public class PetServiceRequestService {
         if (oldRequest == null) {
             throw new ApiException("Request not found");
         }
-        oldRequest.setPetId(request.getPetId());
+         oldRequest.setPetId(request.getPetId());
         oldRequest.setProviderId(request.getProviderId());
-        oldRequest.setServiceType(request.getServiceType());
+         oldRequest.setServiceType(request.getServiceType());
         oldRequest.setPrice(request.getPrice());
-        oldRequest.setRequestDate(request.getRequestDate());
+          oldRequest.setRequestDate(request.getRequestDate());
         petServiceRequestRepository.save(oldRequest);
     }
 
@@ -62,7 +62,7 @@ public class PetServiceRequestService {
     // Delete request
     public void deleteRequest(Integer id) {
         // Check if request exists
-        PetServiceRequest request = petServiceRequestRepository.findPetServiceRequestById(id);
+          PetServiceRequest request = petServiceRequestRepository.findPetServiceRequestById(id);
         if (request == null) {
             throw new ApiException("Request not found");
         }
@@ -78,13 +78,13 @@ public class PetServiceRequestService {
             throw new ApiException("Pet not found");
         }
         // Check if provider exists
-        ServiceProvider provider = serviceProviderRepository.findServiceProviderById(request.getProviderId());
+          ServiceProvider provider = serviceProviderRepository.findServiceProviderById(request.getProviderId());
         if (provider == null) {
             throw new ApiException("Provider not found");
         }
 
         // Check if provider is available
-        if (!provider.getAvailable()) {
+          if (!provider.getAvailable()) {
             throw new ApiException("Provider is not available");
         }
 
@@ -99,17 +99,17 @@ public class PetServiceRequestService {
             throw new ApiException("Insufficient balance");
         }
         // Deduct from owner balance
-        owner.setBalance(owner.getBalance() - request.getPrice());
+          owner.setBalance(owner.getBalance() - request.getPrice());
         petOwnerRepository.save(owner);
 
         // Add to provider balance
         provider.setBalance(provider.getBalance() + request.getPrice());
-        serviceProviderRepository.save(provider);
+         serviceProviderRepository.save(provider);
 
         //  PENDING
         // Create request with PENDING status
         request.setStatus("PENDING");
-        petServiceRequestRepository.save(request);
+         petServiceRequestRepository.save(request);
 
         // Send WhatsApp to provider
         whatsAppService.sendMessage(
@@ -141,12 +141,12 @@ public class PetServiceRequestService {
     public void acceptRequest(Integer id) {
         // Check if request exists
         PetServiceRequest request = petServiceRequestRepository.findPetServiceRequestById(id);
-        if (request == null) {
+         if (request == null) {
             throw new ApiException("Request not found");
         }
         //  PENDING
         // Check if request is pending
-        if (!request.getStatus().equals("PENDING")) {
+          if (!request.getStatus().equals("PENDING")) {
             throw new ApiException("Request is not pending");
         }
         //
@@ -155,13 +155,13 @@ public class PetServiceRequestService {
         petServiceRequestRepository.save(request);
 
         // Provider becomes unavailable
-        ServiceProvider provider = serviceProviderRepository.findServiceProviderById(request.getProviderId());
+         ServiceProvider provider = serviceProviderRepository.findServiceProviderById(request.getProviderId());
         provider.setAvailable(false);
-        serviceProviderRepository.save(provider);
+          serviceProviderRepository.save(provider);
         // Send WhatsApp to owner
 // Send a message to the owner if his request is accepted
         Pet pet = petRepository.findPetById(request.getPetId());
-        PetOwner owner = petOwnerRepository.findPetOwnerById(pet.getOwnerId());
+         PetOwner owner = petOwnerRepository.findPetOwnerById(pet.getOwnerId());
         whatsAppService.sendMessage(
                 owner.getPhone(),
                 "🐾 مرحباً " + owner.getName() + "!\n" +
@@ -202,9 +202,9 @@ public class PetServiceRequestService {
         //
         // Refund owner balance
         Pet pet = petRepository.findPetById(request.getPetId());
-        PetOwner owner = petOwnerRepository.findPetOwnerById(pet.getOwnerId());
+         PetOwner owner = petOwnerRepository.findPetOwnerById(pet.getOwnerId());
         owner.setBalance(owner.getBalance() + request.getPrice());
-        petOwnerRepository.save(owner);
+          petOwnerRepository.save(owner);
 
 
         // Deduct from provider balance
@@ -250,10 +250,10 @@ public class PetServiceRequestService {
         }
         // Change status to COMPLETED
         request.setStatus("COMPLETED");
-        petServiceRequestRepository.save(request);
+         petServiceRequestRepository.save(request);
 
         // Update health status automatically
-        Pet pet = petRepository.findPetById(request.getPetId());
+         Pet pet = petRepository.findPetById(request.getPetId());
         if (request.getServiceType().equals("VET")) {
             // Vet visit
             pet.setHealthStatus("Healthy");
@@ -261,11 +261,11 @@ public class PetServiceRequestService {
             // Other service
             pet.setHealthStatus("Care Completed");
         }
-        petRepository.save(pet);
+         petRepository.save(pet);
 
         // Provider becomes available
-        ServiceProvider provider = serviceProviderRepository.findServiceProviderById(request.getProviderId());
-        provider.setAvailable(true);
+         ServiceProvider provider = serviceProviderRepository.findServiceProviderById(request.getProviderId());
+         provider.setAvailable(true);
         serviceProviderRepository.save(provider);
 
         // Send WhatsApp to owner
@@ -278,7 +278,6 @@ public class PetServiceRequestService {
 //                        "الحالة الصحية: " + pet.getHealthStatus()
 //        );
 
-
         // Send WhatsApp to owner
         PetOwner owner = petOwnerRepository.findPetOwnerById(pet.getOwnerId());
         whatsAppService.sendMessage(
@@ -290,7 +289,6 @@ public class PetServiceRequestService {
                         "⭐ لا تنسى تقييم مزود الخدمة!\n"
 
         );
-
 
         // Send Email to owner
         emailService.sendEmail(
@@ -386,7 +384,6 @@ public void rescheduleRequest(Integer id, Integer ownerId, LocalDate newDate) {
                     "التاريخ الجديد: " + newDate
     );
 
-
 }
 
    // Extra:11
@@ -416,7 +413,6 @@ public void rescheduleRequest(Integer id, Integer ownerId, LocalDate newDate) {
         }
         return requests;
     }
-
 
 
     // Extra: 20

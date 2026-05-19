@@ -51,6 +51,6 @@ public interface PetServiceRequestRepository extends JpaRepository<PetServiceReq
     // Checks if the Provider currently has an accepted request (for the toggle)
     @Query("select r from PetServiceRequest r where r.providerId=?1 and r.status='ACCEPTED'")
     PetServiceRequest findAcceptedRequestByProviderId(Integer providerId);
-
+                      //findAcceptedRequestByProviderId
 
 }
