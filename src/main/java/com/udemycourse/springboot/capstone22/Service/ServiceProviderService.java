@@ -33,6 +33,8 @@ public class ServiceProviderService {
 
     // ADD
     public void addProvider(ServiceProvider provider) {
+        provider.setRating(0.0);
+        provider.setTotalRatings(0);
         serviceProviderRepository.save(provider);
     }
 

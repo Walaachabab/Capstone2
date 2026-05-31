@@ -41,10 +41,8 @@ public class Pet {
     private Integer age;
 
 
-
     @Column(columnDefinition = "boolean  default false")
     private Boolean isAvailableForAdoption = false;
-
 
 
     @NotEmpty(message = "Health status cannot be empty")

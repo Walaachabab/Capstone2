@@ -31,14 +31,14 @@ public class ServiceProvider {
     @Column(columnDefinition = "boolean not null ")
     private Boolean available = true;
 
-    @NotNull(message = "Rating cannot be empty")
-    @Min(value = 0, message = "Rating must be at least 0")
-    @Max(value = 5, message = "Rating must be at most 5")
-    @Column(columnDefinition = "double not null ")
-    private Double rating ;
+//    @NotNull(message = "Rating cannot be empty")
+//    @Min(value = 0, message = "Rating must be at least 0")
+//    @Max(value = 5, message = "Rating must be at most 5")
+    @Column(columnDefinition = "double default 0 ")
+    private Double rating = 0.0;
 
-    @Column(columnDefinition = "int not null")
-    private Integer totalRatings ;
+    @Column(columnDefinition = "int default 0")
+    private Integer totalRatings =0 ;
 
     @NotNull(message = "Balance cannot be empty")
     @PositiveOrZero(message = "Balance must be positive")
